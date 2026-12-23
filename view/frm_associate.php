@@ -54,11 +54,11 @@
                 <?php
                     if(!$assoc->is_new()) {
                         ?>
-                        <button class="formbuttons" type="submit" value="delete" name="submit" onclick="delete_asc(); return false;">Delete</button>
+                        <button class="formbuttons" type="submit" value="delete" name="submit" formnovalidate onclick="delete_asc(); return false;">Delete</button>
                         <?php
                     } 
                 ?>                
-                <button class="formbuttons" type="submit" name="submit" value="cancel">Cancel</button>
+                <button class="formbuttons" type="submit" name="submit" value="cancel" formnovalidate>Cancel</button>
             </fieldset>
         </form>
 

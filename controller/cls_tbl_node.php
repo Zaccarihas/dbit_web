@@ -1,7 +1,7 @@
 <?php
 require_once $_SERVER["DOCUMENT_ROOT"]."/dbit/controller/cls_db_manager.php";
-require_once $_SERVER["DOCUMENT_ROOT"]."/dbit/controller/cls_abs_tbl.php";
-class Node extends DBit_Table {
+require_once $_SERVER["DOCUMENT_ROOT"]."/dbit/controller/cls_abs_idx_tbl.php";
+class Node extends DBit_Index_Table {
 
     public $label;
     public $title;
@@ -43,7 +43,7 @@ class Node extends DBit_Table {
         $note = null
     )
     {
-        parent::__constructor(
+        parent::__construct(
             $db,
             $this->init_sql_get,
             $this->init_sql_add,

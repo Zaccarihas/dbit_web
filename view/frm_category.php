@@ -93,7 +93,7 @@
                 <?php
                     if(!$cat->is_new()) {
                         ?>
-                        <button class="formbuttons" type="submit" onclick="delete_itm(); return false;">Delete</button>
+                        <button class="formbuttons" type="submit" name="submit" value="delete" onclick="delete_itm(); return false;">Delete</button>
                         <?php
                     } 
                 ?>                

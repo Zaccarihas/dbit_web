@@ -1,33 +1,24 @@
 <?php
 require_once $_SERVER["DOCUMENT_ROOT"]."/dbit/controller/cls_db_manager.php";
 require_once $_SERVER["DOCUMENT_ROOT"]."/dbit/controller/cls_tbl_node.php";
+require_once $_SERVER["DOCUMENT_ROOT"]."/dbit/controller/cls_tbl_associate.php";
 
-class Associate extends Node {
+class Associate {
 
+    protected $dbg = false;
+
+    private $db;
+    public $id;
+    private $type;
+    public $title;
+    public $parent;
+    public $description;
+    public $note;
     public $location;
 
-    private $dbg = false;
-
-    protected $sql_get = <<< SQL
-    SELECT * FROM vw_associates WHERE id = :id
-    SQL;
-
-    private $sql_add_assoc = <<< SQL
-    INSERT INTO associates(associate_id, location)
-    VALUES (:id, :location)
-    SQL;
-
-    private $sql_upd_assoc = <<< SQL
-    UPDATE associates
-    SET location = :location
-    WHERE associate_id = :id
-    SQL;
-
-    private $sql_del_assoc = <<< SQL
-    DELETE FROM associates
-    WHERE associate_id = :id
-    SQL;
-
+    // Define the needed tables
+    private $tbl_node;
+    private $tbl_associate;
 
     public function __construct(
         $db,
@@ -38,56 +29,111 @@ class Associate extends Node {
         $note = null,
         $location = null
     ){
-        parent::__construct(
-            $db, 
-            id: $id, 
-            title: $title,
-            parent: $parent,
-            description: $description,
-            note: $note
+
+        $this->db = $db;
+        $this->id = $id;
+        $this->title = $title;
+        $this->parent = $parent;
+        $this->description = $description;
+        $this->note = $note;
+        $this->location = $location;
+        $this->type = "Associate";
+        
+        $this->tbl_node = New Node(
+            $this->db, 
+            id: $this->id, 
+            title: $this->title,
+            parent: $this->parent,
+            description: $this->description,
+            note: $this->note
         );
 
-        $this->location = $location;
+        $this->tbl_associate = New AssociateInfo(
+            $this->db,
+            id: $this->id,
+            location: $this->location
+        );
 
     }
 
+
     public function get(){
-        $attributes = parent::get();
-        $attributes["location"] = $this->location;
-        return $attributes;
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'parent' => $this->parent,
+            'type' => $this->type,
+            'description' => $this->description,
+            'note' => $this->note,
+            'location' => $this->location
+        ];
     }
 
     public function save($attributes = null){
 
         // Save the node-information        
-        $is_new = $this->is_new(); // Since is_new checks if id is null and the id will be updated when i save the node
         $attributes = $this->get();
-        $attributes['type'] = "Associate";
         unset($attributes["location"]);
-        parent::save($attributes);
+        $attributes["label"] = null;
+        $attributes["subgroup"] = null;
+        $this->tbl_node->parse($attributes);
+        $this->tbl_node->save();
 
         // Save the Associate information
-        $sql = $is_new?$this->sql_add_assoc:$this->sql_upd_assoc;
-        $qry = $this->db->prepare($sql);
-        DB_manager::run($qry, [
-            'id' => $this->id,
-            'location' => $this->location
-        ]);
+        if($this->location !== null) {
+
+            // Put attributes from associate-object to the associate-table-object
+            $attributes = [
+                'id' => $this->id,
+                'location' => $this->location
+            ];
+            $this->tbl_associate->parse($attributes);
+
+            // If associate info alread exists - update the existing post
+            $this->tbl_associate->save(new: !$this->tbl_associate->exists());
+        }     
+
+    }
+
+    public function parse($src){
+        foreach($src as $key => $value){
+            $this->$key = $value;
+        }
+    }
+
+    public function is_new(){
+        return $this->id == null;
+    }
+
+    public function load(){
+        // Update with stored node-data
+        $this->tbl_node->id = $this->id;
+        $this->tbl_node->load();
+        $attributes = $this->tbl_node->get();
+        unset($attributes["label"]);
+        unset($attributes["subgroup"]);
+        $this->parse($attributes);
+
+        $this->tbl_associate->id = $this->id;
+        $this->tbl_associate->load();
+        $this->location = $this->tbl_associate->location;
 
     }
 
     public function delete(){
 
-        if(!$this->is_new()){
+        if(!$this->tbl_node->is_new()){
             // Delete the node
-            parent::delete();
+            $this->tbl_node->delete();
 
             // Delete the Associate
-            $qry = $this->db->prepare($this->sql_del_assoc);
-            $qry->bindValue(':id', $this->id);
-
-            DB_manager::run($qry);
+            $this->tbl_associate->delete();
         }
 
+    }
+
+    public function dump(){
+        echo "<br>Associate dump";
+        print_r($this->get());
     }
 }

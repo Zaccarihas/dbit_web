@@ -1,15 +1,56 @@
 Current
 ---------------------------------------------------------------------------
+    - Funktionstest
+        - Konton
+            - Visa
+            - Skapa
+            - Ändra
+            - Ta bort
+        - Avstämningar
+            - Visa
+            - Skapa
+            - Ändra
+            - Ta bort
+        - Transaktioner
+            - Entries
+                - Tags
+                    - Lista
+                    - Visa
+                    - Skapa
+                    - Ändra
+                    - Ta bort
+                - Visa
+                - Skapa
+                - Ändra
+                - Ta bort
+            - Tags 
+                - Visa
+                - Skapa
+                - Ändra
+                - Ta bort
+            - Visa
+            - Skapa
+            - Ändra
+            - Ta bort
+
     - v 1.1 Refactoring
         - Gör klasser
             - Tags
+                - Skapa en validator-funktion för Tags för att undvika felmeddelanden 
             - Entries
+                - Evaluate Entry class
+                - Skapa en validator-funktion för Entry för att undvika felmeddelanden 
             - Transactions
+                - Evaluate Transaction class
+                - Skapa en validator-funktion för Transaction för att undvika felmeddelanden 
+        - Fixa till controllers, formulär och listor för Transactions
+
 
 Backlog
 ----------------------------------------------------------------------------
 
     - Unplanned
+        - Skapa en egen felklass för try-and-catch hantering. (jmf class ValidationException extends Exception)
 
     - v 1.1 Refactoring
         - Lägg in Twig
@@ -20,6 +61,7 @@ Backlog
         - Lägg in SASS
             - installera via npm
             - lägg in ett konverteringskommando i node-filen
+        - Lägg in autoloader
 
         - Gör en separat tabell för Category som kompletterar Nodes tabellen med fältet Group. Group ska sedan innehålla antingen "Income" eller "Expense" för kategorierna.
         - Spara endast tillägg i tabellen ents_category om nåt av fälten i tabellen innehåller ett värde och inte när alla fält har värdet null
@@ -80,6 +122,7 @@ Backlog
                 * Bal Out stat = Reconciled - Entry stämmer med avstämningsbelopp på utgående balanskonto
                 * Bal In stat = Reconciled - Entry stämmer med avstämningsbelopp på utgående balanskonto
         - Gör automatiskt kontroll mot avstämningar för att se om alla transaktioner har blivit korrekt registrerade.
+        - Lägg ut för extern tillgång via DS
 
     - v 1.3 JS
         - Skapa js-script för inmatning av taggar och entries istället för att anropa separata php-formulär. 
@@ -98,13 +141,12 @@ Backlog
             - kontrollera att minst en entry har skapats i varje grupp
                 - Kan man skapa en default entry utifrån transaktionsdatat för att slippa skriva in samma sak flera gånger?
                 - Lägg in accesskey för knapparna i samtliga formulär
-    - Fixa så att man kan använda punkt vid inmatning av belopp
-    - Stresstest
-        - Registrera skarpa värden
-            - Ta ut kontoutdrag
-                - Registrera Transaktioner
-            - Registrera kvitton
-
+        - Fixa så att man kan använda punkt vid inmatning av belopp
+        - Stresstest
+            - Registrera skarpa värden
+                - Ta ut kontoutdrag
+                    - Registrera Transaktioner
+                - Registrera kvitton
 
 
 - v 2.0 - Vad bör du?
