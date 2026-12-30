@@ -1,13 +1,10 @@
 <?php
 
-    //require_once $_SERVER["DOCUMENT_ROOT"]."dbit/controller/error_reporting.php";
-
+    require_once $_SERVER["DOCUMENT_ROOT"]."/dbit/controller/error_reporting.php";
     require_once $_SERVER["DOCUMENT_ROOT"]."/dbit/controller/cls_db_manager.php";
     require_once $_SERVER["DOCUMENT_ROOT"]."/dbit/controller/cls_datatransfer_manager.php";
     
     require_once $_SERVER["DOCUMENT_ROOT"]."/dbit/controller/cls_account.php";
-
-
     
     $debug = false;
 
@@ -23,6 +20,7 @@
         die();
     }
 
+
     $acc = New Account($db, id: $dm->get_set()?$dm->get["id"]:null);
     $acc->load();
 
@@ -37,8 +35,7 @@
     DB_manager::run($qry);
 
     $accounts = array_column($qry->fetchAll(PDO::FETCH_ASSOC), 'prompt', 'id')
-
-
+    
 ?>
 <html>
     <head>
@@ -92,7 +89,7 @@
                 
                 <div class="formfield">
                     <label for="alias">Alias</label>
-                    <input type="text" id="alias" name="alias" value="<?php echo $acc->is_new()?null:$acc->alias?>" placeholder="Kontots alias hos förvaltaren">
+                    <input type="text" id="alias_id" name="alias_id" value="<?php echo $acc->is_new()?null:$acc->alias_id?>" placeholder="Kontots alias hos förvaltaren">
                 </div>
                 
                 <div class="formfield">

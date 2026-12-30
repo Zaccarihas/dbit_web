@@ -55,8 +55,6 @@ abstract class DBit_Index_Table extends DBit_Table {
     public function save($attributes = null, $new = false){
 
         $sql = ($new || $this->is_new())?$this->sql_add:$this->sql_upd;
-        print_r($attributes);
-        print_r($this->get());
         $qry = $this->db->prepare($sql);
         DB_manager::run($qry, $attributes??$this->get());
 

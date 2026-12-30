@@ -1,11 +1,6 @@
 Current
 ---------------------------------------------------------------------------
     - Funktionstest
-        - Konton
-            - Visa
-            - Skapa
-            - Ändra
-            - Ta bort
         - Avstämningar
             - Visa
             - Skapa
@@ -34,6 +29,7 @@ Current
             - Ta bort
 
     - v 1.1 Refactoring
+        - Lägg in funktioner i account-klassen för att returnera nuvarande saldo, senast bekräftad saldo och när senast bekräftelse var.
         - Gör klasser
             - Tags
                 - Skapa en validator-funktion för Tags för att undvika felmeddelanden 

@@ -1,5 +1,8 @@
 <?php
     // Init
+    
+    
+
     require_once $_SERVER["DOCUMENT_ROOT"]."/dbit/controller/error_reporting.php";
     require_once $_SERVER["DOCUMENT_ROOT"]."/dbit/controller/cls_db_manager.php";
     require_once $_SERVER["DOCUMENT_ROOT"]."/dbit/controller/cls_datatransfer_manager.php";
@@ -21,6 +24,7 @@
         echo "<br><pre>"; print_r($dm->post); echo "</pre>";
         die();
     }
+
 
     // Rout
     switch($dm->post["submit"]){
